@@ -14,6 +14,9 @@ import {
 } from "./projectsService";
 import { supabase } from "./supabaseClient";
 import "./App.css";
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"
+).replace(/\/+$/, "");
 
 function App() {
   const [content, setContent] = useState("");
@@ -308,7 +311,7 @@ function App() {
       formData.append("file", file);
 
       const response = await fetch(
-        "http://127.0.0.1:5000/convert-document",
+        `${API_BASE_URL}/convert-document`,
         {
           method: "POST",
           body: formData,
@@ -427,7 +430,7 @@ function App() {
     setVerificationError("");
 
     try {
-      const response = await fetch("http://127.0.0.1:5000/generate", {
+      const response = await fetch(`${API_BASE_URL}/generate`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -578,7 +581,7 @@ function App() {
       `;
 
       const response = await fetch(
-        "http://127.0.0.1:5000/generate-image",
+        `${API_BASE_URL}/generate-image`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -677,7 +680,7 @@ function App() {
     setScoreLabel("");
 
     try {
-      const response = await fetch("http://127.0.0.1:5000/verify", {
+      const response = await fetch(`${API_BASE_URL}/verify`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
