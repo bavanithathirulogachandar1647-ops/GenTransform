@@ -189,7 +189,7 @@ def generate_content():
 
     if client is None:
         return jsonify({
-            "error": "Gemini API key is missing. Check backend .env file."
+            "error": "Gemini API key is missing. Check backend environment variables."
         }), 500
 
     data = request.get_json(silent=True) or {}
@@ -320,7 +320,7 @@ def generate_image():
 
     if not cloudflare_token or not cloudflare_account_id:
         return jsonify({
-            "error": "Cloudflare credentials are missing. Check backend .env file."
+            "error": "Cloudflare credentials are missing. Check backend environment variables."
         }), 500
 
     data = request.get_json(silent=True) or {}
@@ -487,7 +487,7 @@ def verify_content():
 
     if client is None:
         return jsonify({
-            "error": "Gemini API key is missing. Check backend .env file."
+            "error": "Gemini API key is missing. Check backend environment variables."
         }), 500
 
     data = request.get_json(silent=True) or {}
@@ -615,12 +615,14 @@ def file_too_large(error):
 
 
 # --------------------------------------------------
-# RUN APPLICATION
+# RUN APPLICATION - RENDER DEPLOYMENT
 # --------------------------------------------------
 
 if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 5000))
+
     app.run(
-        host="127.0.0.1",
-        port=5000,
-        debug=True
+        host="0.0.0.0",
+        port=port,
+        debug=False
     )
